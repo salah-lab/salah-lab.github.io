@@ -1,0 +1,11 @@
+{
+  "name": "salah-lab-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "27.2.0"
+  }
+}
