@@ -22,6 +22,6 @@ document.querySelector('#print-cv').addEventListener('click', () => {
 });
 document.querySelector('#copy-email').addEventListener('click', async () => {
   const feedback = document.querySelector('.copy-feedback');
-  try { await navigator.clipboard.writeText('msalahbht@gmail.com'); feedback.textContent = 'Adresse copiée.'; }
-  catch { feedback.textContent = 'Adresse : msalahbht@gmail.com'; }
+  try { await navigator.clipboard.writeText('csharp.ma@gmail.com'); feedback.textContent = 'Adresse copiée.'; }
+  catch { feedback.textContent = 'Adresse : csharp.ma@gmail.com'; }
 });
