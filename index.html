@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfolio de Salah Eddine Bahti, développeur senior .NET / Full Stack et Tech Lead basé à Québec.">
+<meta name="theme-color" content="#101b20">
+<title>Profolio — Salah Eddine Bahti</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="header">
+  <div class="nav wrap">
+    <a href="#accueil" class="brand" aria-label="Profolio, accueil"><span class="brand-symbol">P<span></span></span>Profolio<span class="brand-dot">.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span>☰</span></button>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a href="#expertise">Expertise</a><a href="#projets">Réalisations</a><a href="#parcours">Parcours</a><a href="#certifications">Certifications</a>
+    </nav>
+    <a class="nav-contact" href="#contact">Me contacter</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="accueil">
+    <div class="hero-inner wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="location-marker"></span> Québec, Canada</p>
+        <p class="intro">Bonjour, je suis</p>
+        <h1>Salah Eddine<br>Bahti<span class="accent">.</span></h1>
+        <h2>Développeur senior .NET<br><span>Full Stack &amp; Tech Lead</span></h2>
+        <p class="summary">Je conçois, modernise et fais évoluer des solutions d’entreprise robustes, avec une attention particulière à l’architecture logicielle, au cloud et à la qualité du code.</p>
+        <div class="actions"><a class="button primary" href="#projets">Découvrir mes réalisations</a><button class="button outline" id="print-cv" type="button">Imprimer le profil</button></div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration de la conception d’une architecture logicielle en couches">
+        <div class="visual-top"><span>ARCHITECTURE.LOG</span><span class="visual-pill">SYSTEM DESIGN</span></div>
+        <div class="visual-main">
+          <div class="diagram-title"><span class="mini-mark">SEB</span><div><b>Software engineering</b><small>Design · Build · Evolve</small></div></div>
+          <div class="diagram-flow">
+            <div class="layer ui"><span class="node-icon">⌘</span><div><small>FRONTEND</small><b>Angular / TypeScript</b></div></div>
+            <div class="connector"></div>
+            <div class="layer api"><span class="node-icon">&lt;/&gt;</span><div><small>BACKEND</small><b>.NET / C# / REST API</b></div></div>
+            <div class="connector fork"></div>
+            <div class="split"><div class="layer small"><span class="node-icon">▤</span><div><small>EVENTS</small><b>Kafka</b></div></div><div class="layer small"><span class="node-icon">◫</span><div><small>DATA</small><b>SQL / Oracle</b></div></div></div>
+            <div class="foundation"><span>AZURE</span><span>CI/CD</span><span>OPENSHIFT</span></div>
+          </div>
+        </div>
+        <div class="visual-bottom"><span class="status-dot"></span> Architecture évolutive <span class="muted-code">.NET ecosystem</span></div>
+      </div>
+    </div>
+    <div class="stats wrap"><div><strong>11<span>+</span></strong><span>Années d’expérience</span></div><div><strong>3</strong><span>Certifications Microsoft</span></div><div><strong>Full Stack</strong><span>Du front-end au cloud</span></div><div><strong>Tech Lead</strong><span>Accompagnement technique</span></div></div>
+  </section>
+  <section class="section wrap" id="expertise">
+    <div class="section-heading"><div><p class="eyebrow dark">Expertise</p><h2>Une vision de bout en bout.</h2></div><p>Construire des systèmes fiables et maintenables, tout en aidant les équipes à progresser techniquement.</p></div>
+    <div class="expertise-grid">
+      <article class="expertise-card"><div class="skill-icon"><span>&lt;/&gt;</span></div><h3>Développement .NET</h3><p>Conception d’API, de services et de composants réutilisables pour des applications complexes.</p><div class="tags"><span>C#</span><span>.NET Core</span><span>ASP.NET Core</span><span>EF Core</span></div></article>
+      <article class="expertise-card"><div class="skill-icon green"><span>▦</span></div><h3>Architecture logicielle</h3><p>Modernisation d’applications et conception de solutions découplées, évolutives et testables.</p><div class="tags"><span>Microservices</span><span>DDD</span><span>SOLID</span><span>Kafka</span></div></article>
+      <article class="expertise-card"><div class="skill-icon blue"><span>◈</span></div><h3>Cloud &amp; DevOps</h3><p>Automatisation des livraisons, conteneurisation et adoption de technologies cloud.</p><div class="tags"><span>Azure</span><span>OpenShift</span><span>GitHub Actions</span><span>Docker</span></div></article>
+      <article class="expertise-card"><div class="skill-icon amber"><span>⌘</span></div><h3>Full Stack &amp; leadership</h3><p>Interfaces web, revue de code, pair programming et transfert de connaissances.</p><div class="tags"><span>Angular</span><span>TypeScript</span><span>TDD</span><span>Agile</span></div></article>
+    </div>
+    <div class="technology"><span>Écosystème technique</span><div>C# <i></i> .NET <i></i> Angular <i></i> Azure <i></i> Kafka <i></i> SQL Server <i></i> Oracle</div></div>
+  </section>
+  <section class="projects-section" id="projets">
+    <div class="wrap section">
+      <div class="section-heading"><div><p class="eyebrow">Réalisations sélectionnées</p><h2>Des défis concrets.<br>Des solutions durables.</h2></div><p>Quelques mandats marquants de mon parcours dans les secteurs financier, gouvernemental et international.</p></div>
+      <div class="filter" role="group" aria-label="Filtrer les réalisations"><button aria-pressed="true" data-filter="all">Tous les projets</button><button aria-pressed="false" data-filter="architecture">Architecture</button><button aria-pressed="false" data-filter="modernisation">Modernisation</button><button aria-pressed="false" data-filter="leadership">Leadership</button></div>
+      <div class="project-grid">
+        <article class="project-card" data-categories="architecture modernisation leadership"><div class="project-art art-1"><div class="art-grid"></div><div class="micro-visual"><span>API</span><b></b><span>EVENT</span><b></b><span>DATA</span></div><span class="art-label">PLATEFORME .NET</span></div><div class="project-copy"><div class="project-meta"><span>Desjardins · CGI</span><span>2024 – présent</span></div><h3>Modernisation de services d’entreprise</h3><p>Évolution d’API transversales, conception de bibliothèques .NET et accompagnement des équipes dans l'adoption de nouvelles technologies.</p><div class="tags"><span>.NET</span><span>Kafka</span><span>OpenShift</span></div><details><summary>Détails du mandat</summary><p>Preuves de concept, documentation de bonnes pratiques, analyses techniques, pair programming et intégration de composants réutilisables.</p></details></div></article>
+        <article class="project-card" data-categories="architecture modernisation"><div class="project-art art-2"><div class="art-grid"></div><div class="cloud-visual"><div>CODE</div><span></span><div>BUILD</div><span></span><div>TEST</div><span></span><div>DEPLOY</div></div><span class="art-label">DELIVERY PLATFORM</span></div><div class="project-copy"><div class="project-meta"><span>Revenu Québec · CGI</span><span>2022 – 2024</span></div><h3>Plateformes de développement et déploiement</h3><p>Évolution et stabilisation des plateformes de développement, en collaboration avec les architectes et les équipes d’assurance qualité.</p><div class="tags"><span>REST</span><span>Azure DevOps</span><span>TDD</span></div><details><summary>Détails du mandat</summary><p>Développement de composants, tests unitaires, essais d’acceptation, correction des anomalies et soutien des livraisons en production.</p></details></div></article>
+        <article class="project-card" data-categories="architecture modernisation leadership"><div class="project-art art-3"><div class="art-grid"></div><div class="service-visual"><span>UI</span><span>API</span><span>SVC</span><span>DB</span></div><span class="art-label">MICROSERVICES / MICRO-UI</span></div><div class="project-copy"><div class="project-meta"><span>Subway · Capgemini</span><span>2022</span></div><h3>Refonte d’un progiciel international</h3><p>Contribution à la migration de Menu Manager vers une architecture microservices et micro-UI, au sein d’une équipe internationale.</p><div class="tags"><span>Angular</span><span>ASP.NET Core</span><span>Microservices</span></div><details><summary>Détails du mandat</summary><p>Leadership technique, estimation des travaux, revue de code, accompagnement des développeurs et résolution de blocages.</p></details></div></article>
+        <article class="project-card" data-categories="leadership"><div class="project-art art-4"><div class="art-grid"></div><div class="data-visual"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class="art-label">ENTERPRISE APPLICATIONS</span></div><div class="project-copy"><div class="project-meta"><span>Suez Eau France · Capgemini</span><span>2019 – 2021</span></div><h3>Solutions de gestion et leadership technique</h3><p>Développement et évolution de solutions de gestion de l’assainissement, maintenance et accompagnement d’une équipe multidisciplinaire.</p><div class="tags"><span>.NET Framework</span><span>SQL Server</span><span>Oracle</span></div><details><summary>Détails du mandat</summary><p>Conception de composants, documentation, revues de code, résolution des problèmes de production et transfert de compétences.</p></details></div></article>
+      </div>
+    </div>
+  </section>
+  <section id="parcours" class="section wrap">
+    <div class="section-heading"><div><p class="eyebrow dark">Parcours professionnel</p><h2>Une progression continue.</h2></div><p>Du développement d’applications métiers à la conception de solutions d’entreprise et au leadership technique.</p></div>
+    <div class="career">
+      <div class="timeline">
+        <article class="job"><div class="date">Mai 2024 – présent</div><div><h3>Développeur Full Stack Senior</h3><p class="company">CGI · Groupe Technologies Desjardins</p><p>Modernisation, expertise-conseil, composants .NET partagés et accompagnement des développeurs.</p></div></article>
+        <article class="job"><div class="date">Sept. 2022 – avr. 2024</div><div><h3>Analyste-programmeur</h3><p class="company">CGI · Revenu Québec</p><p>Modernisation des plateformes, qualité logicielle et soutien des livraisons.</p></div></article>
+        <article class="job"><div class="date">Janv. – août 2022</div><div><h3>Leader technique</h3><p class="company">Capgemini · Subway</p><p>Refonte de Menu Manager et migration vers des microservices.</p></div></article>
+        <article class="job"><div class="date">Juin 2019 – déc. 2021</div><div><h3>Leader technique</h3><p class="company">Capgemini · Suez Eau France</p><p>Évolution de systèmes de gestion et accompagnement technique.</p></div></article>
+        <details class="earlier"><summary>Voir les expériences précédentes</summary><article class="job"><div class="date">Avr. 2018 – mai 2019</div><div><h3>Analyste-programmeur</h3><p class="company">Capgemini · BNP Paribas</p><p>Solutions financières liées à la gestion de crédit.</p></div></article><article class="job"><div class="date">Déc. 2017 – mars 2018</div><div><h3>Analyste-programmeur</h3><p class="company">Involys</p><p>Automatisation du traitement de données de masse.</p></div></article><article class="job"><div class="date">Août 2015 – nov. 2017</div><div><h3>Analyste-programmeur</h3><p class="company">Easy System 3000</p><p>Applications de gestion immobilière.</p></div></article></details>
+      </div>
+      <aside class="vision"><p class="eyebrow">Prochaine étape</p><div class="vision-mark"><span></span><span></span><span></span><span></span></div><h3>Vers l’architecture IA</h3><p>Mon objectif : combiner mon expérience en ingénierie logicielle et en cloud avec la conception de systèmes intelligents.</p><div class="vision-list"><div><span></span> Architecture de solutions cloud</div><div><span></span> Intégration de modèles d’IA</div><div><span></span> Fiabilité et sécurité des applications IA</div></div><small>Axes d’apprentissage et d’évolution professionnelle.</small></aside>
+    </div>
+  </section>
+  <section class="certs-section" id="certifications">
+    <div class="section wrap">
+      <div class="section-heading"><div><p class="eyebrow dark">Certifications &amp; formation</p><h2>Apprendre. Appliquer. Évoluer.</h2></div></div>
+      <div class="cert-grid"><article class="cert-card"><div class="cert-icon">M</div><div><p>Microsoft · 2025</p><h3>Azure Developer Associate</h3><span>AZ-204</span></div></article><article class="cert-card"><div class="cert-icon">M</div><div><p>Microsoft · 2022</p><h3>Azure Fundamentals</h3><span>AZ-900</span></div></article><article class="cert-card"><div class="cert-icon">M</div><div><p>Microsoft · 2018</p><h3>Microsoft Certified Professional</h3><span>MCP</span></div></article></div>
+      <div class="education"><div><h3>Formation académique</h3><p>Université Hassan 1er · Maroc</p></div><div><b>Master professionnel</b><span>Business Analytics et Big Data · 2019</span></div><div><b>Licence professionnelle</b><span>Administration de bases de données et technologie Web · 2016</span></div><div><b>Diplôme technique</b><span>Techniques de l’informatique · 2015</span></div></div>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <div class="wrap contact-inner"><div><p class="eyebrow">Contact</p><h2>Construisons la<br>suite ensemble<span>.</span></h2><p>Discutons de développement .NET, d’architecture logicielle ou de nouvelles opportunités technologiques.</p></div><div class="contact-actions"><a class="button primary" href="mailto:msalahbht@gmail.com">Envoyer un courriel</a><button class="copy-email" type="button" id="copy-email">msalahbht@gmail.com <span>Copier</span></button><p class="copy-feedback" role="status"></p><span class="contact-location">Québec, Canada</span></div></div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><a href="#accueil" class="brand"><span class="brand-symbol">P<span></span></span>Profolio<span class="brand-dot">.</span></a><span>© 2026 Salah Eddine Bahti</span><a href="#accueil">Retour en haut</a></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
