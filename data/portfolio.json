@@ -1,0 +1,467 @@
+{
+  "schemaVersion": "1.0",
+  "language": "fr",
+  "profile": {
+    "firstName": "Salah Eddine",
+    "lastName": "Bahti",
+    "title": "Développeur senior .NET",
+    "subtitle": "Full Stack & Tech Lead",
+    "location": "Quebec, Quebec, Canada",
+    "email": "csharp.ma@gmail.com",
+    "yearsOfExperience": 11
+  },
+  "summary": "Je conçois, modernise et fais évoluer des solutions d’entreprise robustes, avec une attention particulière à l’architecture logicielle, au cloud et à la qualité du code.",
+  "skillCategories": [
+    {
+      "id": "dotnet",
+      "name": "Développement .NET",
+      "description": "Conception d’API, de services et de composants réutilisables pour des applications complexes.",
+      "style": "dotnet",
+      "order": 0
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture logicielle",
+      "description": "Modernisation d’applications et conception de solutions découplées, évolutives et testables.",
+      "style": "architecture",
+      "order": 1
+    },
+    {
+      "id": "cloud",
+      "name": "Cloud & DevOps",
+      "description": "Automatisation des livraisons, conteneurisation et adoption de technologies cloud.",
+      "style": "cloud",
+      "order": 2
+    },
+    {
+      "id": "leadership",
+      "name": "Full Stack & leadership",
+      "description": "Interfaces web, revue de code, pair programming et transfert de connaissances.",
+      "style": "leadership",
+      "order": 3
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-c-sharp",
+      "name": "C#",
+      "categoryId": "dotnet",
+      "featured": true,
+      "order": 0,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-net-core",
+      "name": ".NET Core",
+      "categoryId": "dotnet",
+      "featured": false,
+      "order": 1,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-asp-net-core",
+      "name": "ASP.NET Core",
+      "categoryId": "dotnet",
+      "featured": false,
+      "order": 2,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-ef-core",
+      "name": "EF Core",
+      "categoryId": "dotnet",
+      "featured": false,
+      "order": 3,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-microservices",
+      "name": "Microservices",
+      "categoryId": "architecture",
+      "featured": false,
+      "order": 4,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-ddd",
+      "name": "DDD",
+      "categoryId": "architecture",
+      "featured": false,
+      "order": 5,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-solid",
+      "name": "SOLID",
+      "categoryId": "architecture",
+      "featured": false,
+      "order": 6,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-kafka",
+      "name": "Kafka",
+      "categoryId": "architecture",
+      "featured": true,
+      "order": 7,
+      "showInCategory": true,
+      "featuredOrder": 4
+    },
+    {
+      "id": "skill-azure",
+      "name": "Azure",
+      "categoryId": "cloud",
+      "featured": true,
+      "order": 8,
+      "showInCategory": true,
+      "featuredOrder": 3
+    },
+    {
+      "id": "skill-openshift",
+      "name": "OpenShift",
+      "categoryId": "cloud",
+      "featured": false,
+      "order": 9,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-github-actions",
+      "name": "GitHub Actions",
+      "categoryId": "cloud",
+      "featured": false,
+      "order": 10,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-docker",
+      "name": "Docker",
+      "categoryId": "cloud",
+      "featured": false,
+      "order": 11,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-angular",
+      "name": "Angular",
+      "categoryId": "leadership",
+      "featured": true,
+      "order": 12,
+      "showInCategory": true,
+      "featuredOrder": 2
+    },
+    {
+      "id": "skill-typescript",
+      "name": "TypeScript",
+      "categoryId": "leadership",
+      "featured": false,
+      "order": 13,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-tdd",
+      "name": "TDD",
+      "categoryId": "leadership",
+      "featured": false,
+      "order": 14,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-agile",
+      "name": "Agile",
+      "categoryId": "leadership",
+      "featured": false,
+      "order": 15,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-net",
+      "name": ".NET",
+      "categoryId": "dotnet",
+      "featured": true,
+      "order": 16,
+      "showInCategory": false,
+      "featuredOrder": 1
+    },
+    {
+      "id": "skill-sql-server",
+      "name": "SQL Server",
+      "categoryId": "dotnet",
+      "featured": true,
+      "order": 17,
+      "showInCategory": false,
+      "featuredOrder": 5
+    },
+    {
+      "id": "skill-oracle",
+      "name": "Oracle",
+      "categoryId": "dotnet",
+      "featured": true,
+      "order": 18,
+      "showInCategory": false,
+      "featuredOrder": 6
+    }
+  ],
+  "experiences": [
+    {
+      "id": "cgi-desjardins",
+      "title": "Développeur Full Stack Senior",
+      "employer": "CGI",
+      "client": "Groupe Technologies Desjardins",
+      "startDate": "2024-05",
+      "endDate": null,
+      "isCurrent": true,
+      "description": "Modernisation, expertise-conseil, composants .NET partagés et accompagnement des développeurs."
+    },
+    {
+      "id": "cgi-revenu-quebec",
+      "title": "Analyste-programmeur",
+      "employer": "CGI",
+      "client": "Revenu Québec",
+      "startDate": "2022-09",
+      "endDate": "2024-04",
+      "isCurrent": false,
+      "description": "Modernisation des plateformes, qualité logicielle et soutien des livraisons."
+    },
+    {
+      "id": "capgemini-subway",
+      "title": "Leader technique",
+      "employer": "Capgemini",
+      "client": "Subway",
+      "startDate": "2022-01",
+      "endDate": "2022-08",
+      "isCurrent": false,
+      "description": "Refonte de Menu Manager et migration vers des microservices."
+    },
+    {
+      "id": "capgemini-suez",
+      "title": "Leader technique",
+      "employer": "Capgemini",
+      "client": "Suez Eau France",
+      "startDate": "2019-06",
+      "endDate": "2021-12",
+      "isCurrent": false,
+      "description": "Évolution de systèmes de gestion et accompagnement technique."
+    },
+    {
+      "id": "capgemini-bnp",
+      "title": "Analyste-programmeur",
+      "employer": "Capgemini",
+      "client": "BNP Paribas",
+      "startDate": "2018-04",
+      "endDate": "2019-05",
+      "isCurrent": false,
+      "description": "Solutions financières liées à la gestion de crédit."
+    },
+    {
+      "id": "involys",
+      "title": "Analyste-programmeur",
+      "employer": "Involys",
+      "client": "",
+      "startDate": "2017-12",
+      "endDate": "2018-03",
+      "isCurrent": false,
+      "description": "Automatisation du traitement de données de masse."
+    },
+    {
+      "id": "easy-system-3000",
+      "title": "Analyste-programmeur",
+      "employer": "Easy System 3000",
+      "client": "",
+      "startDate": "2015-08",
+      "endDate": "2017-11",
+      "isCurrent": false,
+      "description": "Applications de gestion immobilière."
+    }
+  ],
+  "projects": [
+    {
+      "id": "desjardins-services",
+      "name": "Modernisation de services d’entreprise",
+      "organization": "Desjardins · CGI",
+      "startDate": "2024",
+      "endDate": null,
+      "isCurrent": true,
+      "description": "Évolution d’API transversales, conception de bibliothèques .NET et accompagnement des équipes dans l'adoption de nouvelles technologies.",
+      "technologies": [
+        ".NET",
+        "Kafka",
+        "OpenShift"
+      ],
+      "details": "Preuves de concept, documentation de bonnes pratiques, analyses techniques, pair programming et intégration de composants réutilisables.",
+      "categories": [
+        "architecture",
+        "modernisation",
+        "leadership"
+      ],
+      "art": "platform",
+      "artLabel": "PLATEFORME .NET",
+      "order": 0
+    },
+    {
+      "id": "revenu-quebec-platforms",
+      "name": "Plateformes de développement et déploiement",
+      "organization": "Revenu Québec · CGI",
+      "startDate": "2022",
+      "endDate": "2024",
+      "isCurrent": false,
+      "description": "Évolution et stabilisation des plateformes de développement, en collaboration avec les architectes et les équipes d’assurance qualité.",
+      "technologies": [
+        "REST",
+        "Azure DevOps",
+        "TDD"
+      ],
+      "details": "Développement de composants, tests unitaires, essais d’acceptation, correction des anomalies et soutien des livraisons en production.",
+      "categories": [
+        "architecture",
+        "modernisation"
+      ],
+      "art": "delivery",
+      "artLabel": "DELIVERY PLATFORM",
+      "order": 1
+    },
+    {
+      "id": "subway-menu-manager",
+      "name": "Refonte d’un progiciel international",
+      "organization": "Subway · Capgemini",
+      "startDate": "2022",
+      "endDate": "2022",
+      "isCurrent": false,
+      "description": "Contribution à la migration de Menu Manager vers une architecture microservices et micro-UI, au sein d’une équipe internationale.",
+      "technologies": [
+        "Angular",
+        "ASP.NET Core",
+        "Microservices"
+      ],
+      "details": "Leadership technique, estimation des travaux, revue de code, accompagnement des développeurs et résolution de blocages.",
+      "categories": [
+        "architecture",
+        "modernisation",
+        "leadership"
+      ],
+      "art": "services",
+      "artLabel": "MICROSERVICES / MICRO-UI",
+      "order": 2
+    },
+    {
+      "id": "suez-management",
+      "name": "Solutions de gestion et leadership technique",
+      "organization": "Suez Eau France · Capgemini",
+      "startDate": "2019",
+      "endDate": "2021",
+      "isCurrent": false,
+      "description": "Développement et évolution de solutions de gestion de l’assainissement, maintenance et accompagnement d’une équipe multidisciplinaire.",
+      "technologies": [
+        ".NET Framework",
+        "SQL Server",
+        "Oracle"
+      ],
+      "details": "Conception de composants, documentation, revues de code, résolution des problèmes de production et transfert de compétences.",
+      "categories": [
+        "leadership"
+      ],
+      "art": "data",
+      "artLabel": "ENTERPRISE APPLICATIONS",
+      "order": 3
+    }
+  ],
+  "certifications": [
+    {
+      "id": "az-204",
+      "name": "Azure Developer Associate",
+      "issuer": "Microsoft",
+      "code": "AZ-204",
+      "date": "2025"
+    },
+    {
+      "id": "az-900",
+      "name": "Azure Fundamentals",
+      "issuer": "Microsoft",
+      "code": "AZ-900",
+      "date": "2022"
+    },
+    {
+      "id": "mcp",
+      "name": "Microsoft Certified Professional",
+      "issuer": "Microsoft",
+      "code": "MCP",
+      "date": "2018"
+    }
+  ],
+  "education": [
+    {
+      "id": "master",
+      "name": "Master professionnel",
+      "institution": "Université Hassan 1er",
+      "field": "Business Analytics et Big Data",
+      "location": "Maroc",
+      "date": "2019"
+    },
+    {
+      "id": "licence",
+      "name": "Licence professionnelle",
+      "institution": "Université Hassan 1er",
+      "field": "Administration de bases de données et technologie Web",
+      "location": "Maroc",
+      "date": "2016"
+    },
+    {
+      "id": "technical-diploma",
+      "name": "Diplôme technique",
+      "institution": "Université Hassan 1er",
+      "field": "Techniques de l’informatique",
+      "location": "Maroc",
+      "date": "2015"
+    }
+  ],
+  "equivalences": [
+    {
+      "id": "mifi-comparative-evaluation",
+      "authority": "MIFI",
+      "title": "Évaluation comparative des études (MIFI)",
+      "description": "Évaluation comparative des études effectuées hors du Québec, délivrée par le ministère de l’Immigration, de la Francisation et de l’Intégration. Document disponible."
+    }
+  ],
+  "languages": [],
+  "socialLinks": [],
+  "careerObjectives": [
+    {
+      "id": "ai-architecture",
+      "title": "Vers l’architecture IA",
+      "description": "Mon objectif : combiner mon expérience en ingénierie logicielle et en cloud avec la conception de systèmes intelligents.",
+      "topics": [
+        "Architecture de solutions cloud",
+        "Intégration de modèles d’IA",
+        "Fiabilité et sécurité des applications IA"
+      ],
+      "note": "Axes d’apprentissage et d’évolution professionnelle."
+    }
+  ],
+  "presentation": {
+    "statSpecialty": "Full Stack",
+    "statSpecialtyLabel": "Du front-end au cloud",
+    "statLeadership": "Tech Lead",
+    "statLeadershipLabel": "Accompagnement technique",
+    "diagramFrontend": "Angular / TypeScript",
+    "diagramBackend": ".NET / C# / REST API",
+    "diagramEvents": "Kafka",
+    "diagramData": "SQL / Oracle",
+    "diagramFoundation": [
+      "AZURE",
+      "CI/CD",
+      "OPENSHIFT"
+    ]
+  }
+}
