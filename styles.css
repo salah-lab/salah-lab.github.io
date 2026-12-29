@@ -15,3 +15,12 @@
 .vision + .vision{margin-top:14px}
 #portfolio-languages{margin-top:24px}
 #social-links:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
+
+.hero h2 .profile-title-main{color:inherit;font-size:inherit;font-weight:inherit}
+.menu-contact{display:none}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.language-switch{display:inline-flex;align-items:center;flex-shrink:0;padding:2px;border:1px solid #61746c;border-radius:8px;font-size:12px;font-weight:700;line-height:1}
+.language-switch a{padding:8px 7px;border-radius:5px;color:#c5d2d0}
+.language-switch a:hover{color:var(--green)}
+.language-switch a[aria-current="page"]{background:var(--green);color:var(--dark)}
+@media(max-width:520px){.nav-contact{display:none}.menu-contact{display:block}}

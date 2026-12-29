@@ -16,8 +16,15 @@
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu <span>☰</span></button>
     <nav id="navigation" aria-label="Navigation principale">
       <a href="#expertise">Expertise</a><a href="#projets">Réalisations</a><a href="#parcours">Parcours</a><a href="#certifications">Certifications</a>
+      <a class="menu-contact" href="#contact">Me contacter</a>
     </nav>
-    <a class="nav-contact" href="#contact">Me contacter</a>
+    <div class="nav-actions">
+      <div class="language-switch" role="group" aria-label="Langue">
+        <a href="?lang=fr" data-language="fr" lang="fr" hreflang="fr" aria-label="Français" aria-current="page">FR</a>
+        <a href="?lang=en" data-language="en" lang="en" hreflang="en" aria-label="English">EN</a>
+      </div>
+      <a class="nav-contact" href="#contact">Me contacter</a>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -49,7 +56,7 @@
             <div class="foundation" id="diagram-foundation"></div>
           </div>
         </div>
-        <div class="visual-bottom"><span class="status-dot"></span> Architecture évolutive <span class="muted-code">.NET ecosystem</span></div>
+        <div class="visual-bottom"><span class="status-dot"></span><span id="architecture-status">Architecture évolutive</span><span class="muted-code">.NET ecosystem</span></div>
       </div>
     </div>
     <div class="stats wrap" id="portfolio-stats"></div>
