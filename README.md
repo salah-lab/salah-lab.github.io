@@ -2,7 +2,9 @@
 
 The French and English views are rendered by static HTML, CSS and JavaScript. Both read the same approved `data/portfolio.json`. The header language links use `?lang=fr` and `?lang=en` so you can share either version. The base URL opens in French.
 
-The English view uses `data/portfolio.en.json` to translate the current public text. Each entry maps an exact published phrase to its English translation. Dates, technical skills, counts, employers and certification names use the shared data. New or edited French phrases appear in French in the English view until their translation is added to the catalogue.
+The English view reads approved English project copy from `data/portfolio.json` when available. The translation catalogue in `data/portfolio.en.json` maps other published phrases to their English translations. Dates, technical skills, counts, employers and certification names use the shared data. New or edited French phrases appear in French until there is a matching translation.
+
+Use `#case-<project-id>` to link directly to a project. Include `?lang=en` before the fragment to open the English view.
 
 ## Preview and test
 

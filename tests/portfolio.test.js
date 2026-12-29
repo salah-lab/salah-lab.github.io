@@ -4,7 +4,7 @@ import test from 'node:test';
 import { JSDOM } from 'jsdom';
 import { loadEnglishTranslations, loadPortfolio } from '../js/portfolio-loader.js';
 import { languageFromSearch, updateLanguageLinks } from '../js/portfolio-language.js';
-import { activateInteractions, experienceYears, formatPeriod, renderPortfolio, safeEmail, safeExternalUrl } from '../js/portfolio-renderer.js';
+import { activateInteractions, experienceYears, formatPeriod, renderPortfolio, safeEmail, safeExternalUrl, scrollToProject } from '../js/portfolio-renderer.js';
 
 const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const input = JSON.parse(readFileSync(new URL('../data/portfolio.json', import.meta.url), 'utf8'));
@@ -137,6 +137,31 @@ test('fresh French content is shown when the catalogue has no exact translation'
   assert.equal(document.querySelector('#profile-summary').textContent, summary);
   assert.equal(document.querySelector('#profile-summary').lang, 'fr');
   assert.equal(document.documentElement.lang, 'en');
+});
+
+test('a project link opens the card and uses the approved copy for the selected language', () => {
+  const projectId = input.projects[0].id;
+  const fragment = `#case-${projectId}`;
+  const change = data => {
+    data.projects[0].english = {
+      name: 'Approved English case study',
+      organization: 'Personal project',
+      description: 'Verified project summary.',
+      details: 'Reviewed publication and deployment.'
+    };
+  };
+  const french = setup(change, { language: 'fr' }, '?lang=fr' + fragment);
+  const english = setup(change, { language: 'en', translations: catalog.translations }, '?lang=en' + fragment);
+  assert.equal(french.document.getElementById(fragment.slice(1)).querySelector('h3').textContent, input.projects[0].name);
+  const card = english.document.getElementById(fragment.slice(1));
+  assert.equal(card.querySelector('h3').textContent, 'Approved English case study');
+  assert.match(card.querySelector('.project-meta').textContent, /Personal project/);
+  assert.equal(card.querySelector('details p').textContent, 'Reviewed publication and deployment.');
+
+  let scrolled = false;
+  card.scrollIntoView = () => { scrolled = true; };
+  scrollToProject(english.document, english.window.location.hash);
+  assert.equal(scrolled, true);
 });
 
 test('translation values are rendered as text', () => {

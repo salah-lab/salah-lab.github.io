@@ -1,6 +1,6 @@
 import { loadEnglishTranslations, loadPortfolio } from './js/portfolio-loader.js';
 import { languageFromSearch, updateLanguageLinks } from './js/portfolio-language.js';
-import { activateInteractions, renderPortfolio } from './js/portfolio-renderer.js';
+import { activateInteractions, renderPortfolio, scrollToProject } from './js/portfolio-renderer.js';
 
 const status = document.querySelector('.load-status');
 const message = document.querySelector('#load-message');
@@ -21,6 +21,7 @@ async function start() {
     renderPortfolio(document, portfolio, { language, translations });
     sections.forEach(section => { section.hidden = false; });
     status.hidden = true;
+    scrollToProject(document, window.location.hash);
   } catch {
     sections.forEach(section => { section.hidden = true; });
     status.hidden = false;
