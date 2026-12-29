@@ -105,6 +105,12 @@ export function formatPeriod(item, language, project = false) {
   return `${sameYear ? format(item.startDate, true) : from} – ${to}`;
 }
 
+export function scrollToProject(document, fragment) {
+  if (fragment.startsWith('#case-')) {
+    document.getElementById(fragment.slice(1))?.scrollIntoView({ block: 'start' });
+  }
+}
+
 export function renderPortfolio(document, portfolio, { language = portfolio.language, translations = {} } = {}) {
   const { profile, presentation } = portfolio;
   const isTranslatedView = portfolio.language !== language;
@@ -181,6 +187,10 @@ export function renderPortfolio(document, portfolio, { language = portfolio.lang
   query('.technology').hidden = featured.length === 0;
 
   put('.project-grid', ...[...portfolio.projects].sort(byOrder).map(project => {
+    const english = language === 'en' ? project.english : null;
+    const projectText = (tag, field) => english?.[field]
+      ? element(tag, '', english[field])
+      : publicElement(tag, '', project[field]);
     const [index, style, words, tag, separator] = projectArt.get(project.art) || projectArt.get('platform');
     const art = element('div', `project-art art-${index}`, element('div', 'art-grid'),
       element('div', style, ...words.flatMap((word, position) => [
@@ -189,11 +199,12 @@ export function renderPortfolio(document, portfolio, { language = portfolio.lang
     art.setAttribute('aria-hidden', 'true');
     const card = element('article', 'project-card', art,
       element('div', 'project-copy',
-        element('div', 'project-meta', element('span', '', project.organization),
+        element('div', 'project-meta', projectText('span', 'organization'),
           element('span', '', formatPeriod(project, language, true))),
-        publicElement('h3', '', project.name), publicElement('p', '', project.description), tags(project.technologies),
-        project.details ? element('details', '', element('summary', '', copy.details),
-          publicElement('p', '', project.details)) : null));
+        projectText('h3', 'name'), projectText('p', 'description'), tags(project.technologies),
+        (project.details || english?.details) ? element('details', '', element('summary', '', copy.details),
+          projectText('p', 'details')) : null));
+    card.id = `case-${project.id}`;
     card.dataset.categories = project.categories.join(' ');
     return card;
   }));
