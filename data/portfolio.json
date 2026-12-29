@@ -5,7 +5,7 @@
     "firstName": "Salah Eddine",
     "lastName": "Bahti",
     "title": "Développeur senior .NET",
-    "subtitle": "Full Stack & Tech Lead",
+    "subtitle": "Full Stack \u0026 Tech Lead",
     "location": "Quebec, Quebec, Canada",
     "email": "csharp.ma@gmail.com",
     "yearsOfExperience": 11
@@ -28,14 +28,14 @@
     },
     {
       "id": "cloud",
-      "name": "Cloud & DevOps",
+      "name": "Cloud \u0026 DevOps",
       "description": "Automatisation des livraisons, conteneurisation et adoption de technologies cloud.",
       "style": "cloud",
       "order": 2
     },
     {
       "id": "leadership",
-      "name": "Full Stack & leadership",
+      "name": "Full Stack \u0026 leadership",
       "description": "Interfaces web, revue de code, pair programming et transfert de connaissances.",
       "style": "leadership",
       "order": 3
@@ -212,6 +212,69 @@
       "order": 18,
       "showInCategory": false,
       "featuredOrder": 6
+    },
+    {
+      "id": "skill-099af052b75b92b50e0d99b2",
+      "name": "Scrum",
+      "categoryId": "leadership",
+      "featured": false,
+      "order": 999,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-2e09d5210db8417757b0f875",
+      "name": "REST",
+      "categoryId": "architecture",
+      "featured": false,
+      "order": 999,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-2e331359e4f2e390736e212d",
+      "name": "Entity Framework",
+      "categoryId": "dotnet",
+      "featured": false,
+      "order": 999,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-36e64f19f57a05c8cd5b6bf7",
+      "name": "CSS",
+      "categoryId": "leadership",
+      "featured": false,
+      "order": 999,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-39e07d47d4782aaf5ea71ac5",
+      "name": "Azure DevOps",
+      "categoryId": "cloud",
+      "featured": false,
+      "order": 999,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-9a881b9b9f23849475296a8c",
+      "name": "Git",
+      "categoryId": "leadership",
+      "featured": false,
+      "order": 999,
+      "showInCategory": true,
+      "featuredOrder": 0
+    },
+    {
+      "id": "skill-eda71746c01c3f465ffd02b6",
+      "name": "JavaScript",
+      "categoryId": "leadership",
+      "featured": false,
+      "order": 999,
+      "showInCategory": true,
+      "featuredOrder": 0
     }
   ],
   "experiences": [
@@ -294,7 +357,7 @@
       "startDate": "2024",
       "endDate": null,
       "isCurrent": true,
-      "description": "Évolution d’API transversales, conception de bibliothèques .NET et accompagnement des équipes dans l'adoption de nouvelles technologies.",
+      "description": "Évolution d’API transversales, conception de bibliothèques .NET et accompagnement des équipes dans l\u0027adoption de nouvelles technologies.",
       "technologies": [
         ".NET",
         "Kafka",
@@ -403,7 +466,7 @@
   "education": [
     {
       "id": "master",
-      "name": "Master professionnel",
+      "name": "Master universitaire professionnel",
       "institution": "Université Hassan 1er",
       "field": "Business Analytics et Big Data",
       "location": "Maroc",
@@ -411,7 +474,7 @@
     },
     {
       "id": "licence",
-      "name": "Licence professionnelle",
+      "name": "Licence universitaire professionnelle",
       "institution": "Université Hassan 1er",
       "field": "Administration de bases de données et technologie Web",
       "location": "Maroc",
@@ -419,8 +482,8 @@
     },
     {
       "id": "technical-diploma",
-      "name": "Diplôme technique",
-      "institution": "Université Hassan 1er",
+      "name": "Diplôme d’études collégiales",
+      "institution": "Office de la formation professionnelle et de la promotion du travail",
       "field": "Techniques de l’informatique",
       "location": "Maroc",
       "date": "2015"
