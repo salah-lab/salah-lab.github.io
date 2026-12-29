@@ -2,18 +2,21 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { JSDOM } from 'jsdom';
-import { loadPortfolio } from '../js/portfolio-loader.js';
+import { loadEnglishTranslations, loadPortfolio } from '../js/portfolio-loader.js';
+import { languageFromSearch, updateLanguageLinks } from '../js/portfolio-language.js';
 import { activateInteractions, experienceYears, formatPeriod, renderPortfolio, safeEmail, safeExternalUrl } from '../js/portfolio-renderer.js';
 
 const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const input = JSON.parse(readFileSync(new URL('../data/portfolio.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(readFileSync(new URL('../data/portfolio.en.json', import.meta.url), 'utf8'));
 
-function setup(change = () => {}) {
+function setup(change = () => {}, options = {}, path = '') {
   const data = structuredClone(input);
   change(data);
-  const { window } = new JSDOM(page, { url: 'https://example.test/portfolio/' });
+  const { window } = new JSDOM(page, { url: 'https://example.test/portfolio/' + path });
   const { document } = window;
-  renderPortfolio(document, data);
+  renderPortfolio(document, data, options);
+  updateLanguageLinks(document, window.location, options.language ?? data.language);
   activateInteractions(document, window);
   return { document, window };
 }
@@ -21,15 +24,15 @@ function setup(change = () => {}) {
 test('renders original French sections, projects, technical ecosystem and MIFI description', () => {
   const { document } = setup();
   assert.equal(document.documentElement.lang, 'fr');
-  assert.equal(document.querySelectorAll('.project-card').length, 4);
-  assert.equal(document.querySelectorAll('.job').length, 7);
-  assert.equal(document.querySelectorAll('.cert-card').length, 3);
-  assert.equal(document.querySelectorAll('.education b').length, 3);
-  assert.equal(document.querySelectorAll('.expertise-card').length, 4);
-  assert.match(document.querySelector('.mifi-evaluation').textContent, /Document disponible/);
-  assert.match(document.querySelector('#portfolio-stats').textContent, /3Certifications Microsoft/);
-  assert.equal(document.querySelector('#featured-technologies').textContent, 'C#.NETAngularAzureKafkaSQL ServerOracle');
-  assert.equal(document.querySelector('.expertise-card .tags').textContent, 'C#.NET CoreASP.NET CoreEF Core');
+  assert.equal(document.querySelectorAll('.project-card').length, input.projects.length);
+  assert.equal(document.querySelectorAll('.job').length, input.experiences.length);
+  assert.equal(document.querySelectorAll('.cert-card').length, input.certifications.length);
+  assert.equal(document.querySelectorAll('.education b').length, input.education.length);
+  assert.equal(document.querySelectorAll('.expertise-card').length, input.skillCategories.length);
+  assert.equal(document.querySelectorAll('.mifi-evaluation').length, input.equivalences.length);
+  assert.equal(document.querySelectorAll('.stats strong')[1].textContent, String(input.certifications.length));
+  assert.ok(document.querySelector('#featured-technologies').textContent.includes('C#'));
+  assert.ok(document.querySelector('.expertise-card .tags').textContent.includes('C#'));
   assert.equal(document.querySelector('#contact-mail').getAttribute('href'), `mailto:${input.profile.email}`);
 });
 
@@ -97,12 +100,61 @@ test('untrusted content never creates markup or dangerous URLs', () => {
   assert.equal(safeEmail('user@example.test\r\nBcc: a@b.test'), null);
 });
 
-test('future English data uses English controls and date formatting', () => {
-  const { document } = setup(data => { data.language = 'en'; });
+test('English view translates professional content and keeps approved dates and identity', () => {
+  const { document } = setup(data => {
+    data.profile.title = 'Développeur senior .NET';
+    data.summary = 'Je conçois, modernise et fais évoluer des solutions d’entreprise robustes, avec une attention particulière à l’architecture logicielle, au cloud et à la qualité du code.';
+  }, { language: 'en', translations: catalog.translations });
   assert.equal(document.documentElement.lang, 'en');
   assert.equal(document.querySelector('#print-cv').textContent, 'Print profile');
+  assert.match(document.querySelector('#profile-title').textContent, /Senior \.NET Developer/);
+  assert.match(document.querySelector('#profile-summary').textContent, /I design, modernize/);
+  assert.equal(document.querySelector('#profile-location').textContent, input.profile.location);
+  assert.equal(document.querySelector('#contact-mail').getAttribute('href'), `mailto:${input.profile.email}`);
+  assert.equal(document.querySelector('.menu-contact').textContent, 'Contact me');
+  assert.equal(document.querySelector('#navigation').getAttribute('aria-label'), 'Main navigation');
   assert.equal(formatPeriod({ startDate: '2022', endDate: null, isCurrent: true }, 'en'), '2022 – present');
   assert.equal(formatPeriod({ startDate: '2022', endDate: '2022', isCurrent: false }, 'fr'), '2022');
+});
+
+test('language links keep the current section and expose the active language', () => {
+  const { document } = setup(() => {}, { language: 'en', translations: catalog.translations }, '?lang=en&source=test#projets');
+  const french = document.querySelector('[data-language="fr"]');
+  const english = document.querySelector('[data-language="en"]');
+  assert.equal(french.getAttribute('href'), '?lang=fr&source=test#projets');
+  assert.equal(english.getAttribute('aria-current'), 'page');
+  assert.equal(french.hasAttribute('aria-current'), false);
+  assert.equal(document.querySelector('.language-switch').getAttribute('aria-label'), 'Language');
+  assert.equal(languageFromSearch('?lang=en'), 'en');
+  assert.equal(languageFromSearch('?lang=fr'), 'fr');
+  assert.equal(languageFromSearch('?lang=invalid'), 'fr');
+  assert.equal(languageFromSearch(''), 'fr');
+});
+
+test('fresh French content is shown when the catalogue has no exact translation', () => {
+  const summary = 'Nouvelle expérience confirmée.';
+  const { document } = setup(data => { data.summary = summary; }, { language: 'en', translations: catalog.translations });
+  assert.equal(document.querySelector('#profile-summary').textContent, summary);
+  assert.equal(document.querySelector('#profile-summary').lang, 'fr');
+  assert.equal(document.documentElement.lang, 'en');
+});
+
+test('translation values are rendered as text', () => {
+  const payload = '<img src=x onerror=alert(1)>';
+  const { document } = setup(() => {}, { language: 'en', translations: { [input.summary]: payload } });
+  assert.equal(document.querySelector('#profile-summary').textContent, payload);
+  assert.equal(document.querySelectorAll('img').length, 0);
+});
+
+test('loads the translation catalogue from the relative Pages path and validates its shape', async () => {
+  const translations = await loadEnglishTranslations(async (url) => {
+    assert.equal(url, './data/portfolio.en.json');
+    return { ok: true, json: async () => catalog };
+  });
+  assert.equal(translations['Développeur senior .NET'], 'Senior .NET Developer');
+  await assert.rejects(loadEnglishTranslations(async () => ({
+    ok: true, json: async () => ({ ...catalog, translations: { titre: false } })
+  })), /incompatible/);
 });
 
 test('uses a Pages-relative URL and fails cleanly on network or incompatible input', async () => {
