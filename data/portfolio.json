@@ -438,6 +438,33 @@
       "art": "data",
       "artLabel": "ENTERPRISE APPLICATIONS",
       "order": 3
+    },
+    {
+      "id": "project-97f68c5390bba78340914c62",
+      "name": "Synchronisation automatisée du portfolio",
+      "organization": "Projet personnel",
+      "startDate": "2026",
+      "endDate": null,
+      "isCurrent": false,
+      "description": "Pipeline .NET 10 qui extrait les données d’un CV Word ou PDF, génère un aperçu privé et publie les mises à jour approuvées sur GitHub Pages.",
+      "technologies": [
+        "C#",
+        ".NET 10",
+        "GitHub Actions",
+        "GitHub Pages",
+        "JSON Schema"
+      ],
+      "details": "Le CV est traité dans un dépôt privé avec des règles locales. Une pull request permet de vérifier les changements avant publication. Le workflow confirme le déploiement sur GitHub Pages du commit public prévu.",
+      "categories": [],
+      "art": "platform",
+      "artLabel": "",
+      "order": 999,
+      "english": {
+        "name": "Automated Portfolio Synchronization",
+        "organization": "Personal project",
+        "description": "A .NET 10 pipeline that extracts data from a Word or PDF CV, generates a private preview, and publishes approved updates to GitHub Pages.",
+        "details": "The CV is processed in a private repository using local parsing rules. A pull request provides a review step before publication. The workflow verifies that GitHub Pages deployed the expected public commit."
+      }
     }
   ],
   "certifications": [
